@@ -8,14 +8,14 @@ Used by: the PDK plugins (through js-pdk), MyParcel integrations without the PDK
 
 This repository is one part of the MyParcel plugin stack:
 
-| Repository | Role |
-| --- | --- |
-| [myparcelnl/sdk](https://github.com/myparcelnl/sdk) | PHP client generated from the MyParcel API OpenAPI spec. Source of carriers, delivery types, package types and API types. |
-| [myparcelnl/pdk](https://github.com/myparcelnl/pdk) | PHP Plugin Development Kit. Business logic, models, settings, migrations and API calls shared by all plugins. |
-| [myparcelnl/js-pdk](https://github.com/myparcelnl/js-pdk) | JS Plugin Development Kit. Admin UI and checkout scripts that the plugins build on. |
-| [myparcelnl/delivery-options](https://github.com/myparcelnl/delivery-options) **(this repository)** | Checkout widget in which the consumer picks a delivery or pickup option. |
-| [myparcelnl/woocommerce](https://github.com/myparcelnl/woocommerce) | WooCommerce plugin. Thin adapter on top of the PDK. |
-| [myparcelnl/prestashop](https://github.com/myparcelnl/prestashop) | PrestaShop module. Thin adapter on top of the PDK. |
+| Repository                                                                                          | Role                                                                                                                      |
+| --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| [myparcelnl/sdk](https://github.com/myparcelnl/sdk)                                                 | PHP client generated from the MyParcel API OpenAPI spec. Source of carriers, delivery types, package types and API types. |
+| [myparcelnl/pdk](https://github.com/myparcelnl/pdk)                                                 | PHP Plugin Development Kit. Business logic, models, settings, migrations and API calls shared by all plugins.             |
+| [myparcelnl/js-pdk](https://github.com/myparcelnl/js-pdk)                                           | JS Plugin Development Kit. Admin UI and checkout scripts that the plugins build on.                                       |
+| [myparcelnl/delivery-options](https://github.com/myparcelnl/delivery-options) **(this repository)** | Checkout widget in which the consumer picks a delivery or pickup option.                                                  |
+| [myparcelnl/woocommerce](https://github.com/myparcelnl/woocommerce)                                 | WooCommerce plugin. Thin adapter on top of the PDK.                                                                       |
+| [myparcelnl/prestashop](https://github.com/myparcelnl/prestashop)                                   | PrestaShop module. Thin adapter on top of the PDK.                                                                        |
 
 How they connect:
 
@@ -28,19 +28,6 @@ How they connect:
 To link local checkouts of the PDK and js-pdk into a plugin, use `pdk-dev` from the PDK, as described in [Testing your changes in a plugin](https://github.com/myparcelnl/pdk#testing-your-changes-in-a-plugin) in the PDK README. Never commit the changes it makes. Suggest it only when the task needs changes in the PDK or js-pdk, or needs to test such changes in a plugin.
 
 The delivery options widget has no link command. To test a local build, serve `apps/delivery-options/dist` from a delivery-options checkout and override `deliveryOptionsCdnUrlJs`, `deliveryOptionsCdnUrlJsLib` and `deliveryOptionsCdnUrlCss` in the plugin's `config/pdk.php`. Never commit these overrides. This works only locally: there is no way to give a tester a plugin build with a custom widget version.
-
-To find the local checkouts of the other repositories, read `.claude/int-branch.json` in a parent directory. Its `repos` list holds their paths. If there is none and the task needs another repository, tell the user once that the `int-branch` skill of the `external-integrations-basekit` plugin offers to write this file on its first run.
-
-## MyParcel employees: agent plugin
-
-If no skills from the `external-integrations-basekit` plugin are available in this session, tell the user once, at the start, that the plugin is missing and give these commands:
-
-```
-/plugin marketplace add mypadev/ai-plugins
-/plugin install external-integrations-basekit@myparcel-claude-code-marketplace
-```
-
-The marketplace is private, so only MyParcel employees can install it.
 
 ## Development
 
